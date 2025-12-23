@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Energy-Aware CPU Scheduler Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-theme="dark">
+
+<header>
+  <div>
+    <h1>Energy-Aware CPU Scheduler</h1>
+    <span style="color:var(--text-muted); font-size:0.9rem;">
+      Battery • Thermal • Performance Aware Scheduling
+    </span>
+  </div>
+  <button id="themeToggle" class="theme-toggle">
+    <span id="themeIcon">☀️</span> Toggle Theme
+  </button>
+</header>
+
+<main class="container">
+
+<section class="top-section">
+
+<div class="card">
+<h2>1. Add Mobile Task</h2>
+
+<form id="processForm">
+  <div class="form-grid">
+    <div>
+      <label>Arrival Time</label>
+      <input type="number" id="arrival" min="0" value="0" required>
+    </div>
+    <div>
+      <label>CPU Demand</label>
+      <input type="number" id="burst" min="1" value="1" required>
+    </div>
+    <div>
+      <label>Energy Priority</label>
+      <input type="number" id="priority" min="0" value="0" placeholder="Lower = Energy Critical">
+    </div>
+    <button type="submit" class="btn-primary">Add Task</button>
+  </div>
+</form>
+
+<div id="processList" class="process-list">
+  <div style="padding:15px; text-align:center; color:var(--text-muted)">
+    No tasks added yet.
+  </div>
+</div>
+
+<div class="btn-group">
+  <button id="demoBtn" class="btn-secondary">Load Demo Tasks</button>
+  <button id="clearBtn" class="btn-danger">Clear All</button>
+</div>
+</div>
+
+<div class="card">
+<h2>2. Scheduler Configuration</h2>
+
+<label>Scheduling Mode</label>
+<select id="algoSelect">
+  <option value="EA">Energy-Aware Scheduling</option>
+  <option value="FCFS">Performance-Only (FCFS)</option>
+</select>
+
+<div style="margin-top:15px">
+  <label>Battery Level (%)</label>
+  <input type="number" id="battery" value="80" min="1" max="100">
+</div>
+
+<div style="margin-top:15px">
+  <label>Thermal Level (°C)</label>
+  <input type="number" id="thermal" value="35" min="20" max="90">
+</div>
+
+<div class="btn-group" style="margin-top:20px">
+  <button id="runBtn" class="btn-primary">Run Scheduler</button>
+  <button id="stopBtn" class="btn-secondary" disabled>Stop</button>
+</div>
+
+</div>
+</section>
+
+<section class="card gantt-wrapper">
+<h2>CPU Execution Timeline</h2>
+<div id="ganttContainer" class="gantt-chart">
+  <div style="width:100%; display:flex; justify-content:center; color:var(--text-muted)">
+    Run simulation to view energy-aware execution
+  </div>
+</div>
+</section>
+
+<section class="bottom-section">
+
+<div class="card">
+<h2>Task Statistics</h2>
+<table id="resultTable">
+<thead>
+<tr>
+<th>Task</th>
+<th>Arrival</th>
+<th>CPU</th>
+<th>Energy Priority</th>
+<th>Start</th>
+<th>Finish</th>
+<th>Waiting</th>
+<th>Energy Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="8" style="text-align:center;color:var(--text-muted)">No results</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="card metrics-box">
+<h2>Energy Metrics</h2>
+<div class="metric">
+<h3>Avg Waiting</h3>
+<span id="avgWait">-</span>
+</div>
+<div class="metric">
+<h3>Total Energy Used</h3>
+<span id="energyUsed">-</span>
+</div>
+<div class="metric">
+<h3>Battery Efficiency</h3>
+<span id="efficiency">-</span>
+</div>
+</div>
+
+</section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
